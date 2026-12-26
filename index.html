@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Compare GS25 Half-Price, CU Budget Parcel, and Korea Post domestic parcel rates by cm dimensions and weight — 100% offline, zero ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Korea Parcel Rate Finder (KR)">
+  <meta property="og:description" content="Compare GS25 Half-Price, CU Budget Parcel, and Korea Post rates by cm dimensions and weight cleanly offline.">
+  <title>Korea Parcel Rate Finder</title>
+  <!-- web:head -->
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/app-192.png">
+  <link rel="apple-touch-icon" href="./icons/app-180.png">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./version.js"></script>
+  <script defer src="./locales.js"></script>
+  <script defer src="./app.js"></script>
+  <script defer src="./site.js"></script>
+  <script defer src="./download.js"></script>
+  <script defer src="./versions.js"></script>
+  <!-- /web:head -->
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="title-block">
+        <div class="title-row">
+          <h1 id="appTitle" data-text="appName">Korea Parcel Rate Finder</h1>
+          <span class="region-badge" dir="ltr" data-text="regionBadge">KR</span>
+        </div>
+        <span class="version-line" dir="ltr"><small id="version"></small><small class="beta-tag"> · Beta</small><small class="byline"> by TaiOne</small></span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="inputHeading">
+        <div class="panel-head">
+          <h2 id="inputHeading" data-text="inputHeading">Box Size &amp; Weight</h2>
+          <span class="scope-note" data-text="scopeShort">Korea Domestic</span>
+        </div>
+
+        <div class="preset-group" role="group" aria-labelledby="presetLabel">
+          <span id="presetLabel" class="field-label" data-text="presetLabel">Quick Box Presets</span>
+          <div class="preset-chips" id="presetChips">
+            <button type="button" class="chip" data-preset="pouch" data-text="presetPouch">Padded Mailer</button>
+            <button type="button" class="chip" data-preset="box1" data-text="presetBox1">Post #1</button>
+            <button type="button" class="chip" data-preset="box2" data-text="presetBox2">Post #2</button>
+            <button type="button" class="chip" data-preset="box3" data-text="presetBox3">Post #3</button>
+            <button type="button" class="chip" data-preset="box4" data-text="presetBox4">Post #4</button>
+            <button type="button" class="chip" data-preset="box5" data-text="presetBox5">Post #5</button>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <label class="num-field" for="width">
+            <span data-text="widthLabel">Width (cm)</span>
+            <input id="width" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="27" autocomplete="off">
+          </label>
+          <label class="num-field" for="depth">
+            <span data-text="depthLabel">Depth (cm)</span>
+            <input id="depth" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="18" autocomplete="off">
+          </label>
+          <label class="num-field" for="height">
+            <span data-text="heightLabel">Height (cm)</span>
+            <input id="height" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="15" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="metric-strip" aria-live="polite">
+          <div class="metric-item">
+            <span class="metric-key" data-text="sumLabel">L+W+H Sum</span>
+            <strong id="sumReadout" class="tabular" dir="ltr">60.0 cm</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-key" data-text="maxSideLabel">Longest Side</span>
+            <strong id="maxSideReadout" class="tabular" dir="ltr">27.0 cm</strong>
+          </div>
+        </div>
+
+        <div class="weight-zone-row">
+          <div class="weight-box">
+            <label class="field-label" for="weight" data-text="weightLabel">Weight</label>
+            <div class="weight-input-wrap">
+              <input id="weight" type="number" inputmode="decimal" min="0" max="50000" step="any" value="1200" autocomplete="off">
+              <div class="segmented unit-toggle" role="group" aria-label="Weight unit">
+                <button id="unitG" type="button" aria-pressed="true">g</button>
+                <button id="unitKg" type="button" aria-pressed="false">kg</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-box">
+            <span class="field-label" data-text="zoneLabel">Route</span>
+            <div class="segmented zone-toggle" role="group" aria-labelledby="zoneLabel">
+              <button id="zoneSame" type="button" aria-pressed="true" data-text="zoneSame">Inland / Same</button>
+              <button id="zoneJeju" type="button" aria-pressed="false" data-text="zoneJeju">Jeju ↔ Mainland</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-actions">
+          <button id="shareResult" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="shareAction">Copy / Share Result</span>
+          </button>
+          <button id="reset" type="button" class="btn-secondary" data-text="clear">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="panel-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Estimated Rates</h2>
+          <span id="weightSummary" class="scope-note tabular" dir="ltr">1.20 kg</span>
+        </div>
+
+        <div id="bestBanner" class="best-banner" role="status" aria-live="polite"></div>
+
+        <div class="gauge-wrap" aria-hidden="true">
+          <div class="gauge-track">
+            <div id="gaugeFill" class="gauge-fill"></div>
+            <span class="gauge-mark m80">80</span>
+            <span class="gauge-mark m100">100</span>
+            <span class="gauge-mark m160">160 cm</span>
+          </div>
+        </div>
+
+        <div id="cards" class="cards">
+          <article class="rate-card" id="card-cu" data-carrier="cu">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="cuName">CU Budget Parcel</h3>
+                  <span class="mode-pill" data-text="cvsPickup">Store Pickup</span>
+                  <span class="best-pill" id="badge-cu" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="cuLimit">Max 100 cm · 5 kg · &lt;100 cm/side</p>
+              </div>
+              <output id="price-cu" class="price tabular" dir="ltr">2,700₩</output>
+            </div>
+            <p id="detail-cu" class="card-detail"></p>
+          </article>
+
+          <article class="rate-card" id="card-gs25" data-carrier="gs25">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="gsName">GS25 Half-Price</h3>
+                  <span class="mode-pill" data-text="cvsPickup">Store Pickup</span>
+                  <span class="best-pill" id="badge-gs25" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="gsLimit">Max 80 cm · 5 kg · Value ≤ ₩500k</p>
+              </div>
+              <output id="price-gs25" class="price tabular" dir="ltr">2,700₩</output>
+            </div>
+            <p id="detail-gs25" class="card-detail"></p>
+          </article>
+
+          <article class="rate-card" id="card-post" data-carrier="post">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="postName">Korea Post Registered</h3>
+                  <span class="mode-pill" data-text="doorDelivery">Door-to-Door</span>
+                  <span class="best-pill" id="badge-post" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="postLimit">Max 160 cm · 30 kg · Max side 100 cm</p>
+              </div>
+              <output id="price-post" class="price tabular" dir="ltr">4,000₩</output>
+            </div>
+            <p id="detail-post" class="card-detail"></p>
+          </article>
+        </div>
+
+        <p class="disclaimer" data-text="disclaimer">For local reference only (not formal legal or commercial advice). Based on 2025–2026 public rate tables (Korea Post Domestic Parcel Notice, GS25 CVSnet, CUpost). Actual store/app discounts or surcharges may differ.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="help-section">
+      <p class="region-notice" data-text="regionNotice"></p>
+      <p data-text="helpMeasure"></p>
+      <p data-text="helpCarriers"></p>
+      <p data-text="helpExtra"></p>
+      <p class="help-disclaimer" data-text="disclaimer"></p>
+    </div>
+
+    <!-- web:install -->
+    <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
+    <p data-text="browserUpdates"></p>
+    <span id="updateStatus" role="status"></span>
+    <a id="offline" href="./offline.html" download="kr-delivery-box.html">
+      <span data-text="download">Download offline HTML</span> <small dir="ltr">Ctrl+S · ⌘S</small>
+    </a>
+    <p data-text="downloadHelp"></p>
+    <details id="versions">
+      <summary data-text="pastTitle">Version history</summary>
+      <div class="current-version"><span data-text="pastCurrent">Current version</span> <bdi id="activeVersion" dir="ltr"></bdi></div>
+      <p data-text="pastHint"></p>
+      <p id="versionNotice" role="status" hidden></p>
+      <ul id="pastVersions"></ul>
+      <button id="allVersions" type="button" data-text="pastAll" hidden>Show all versions</button>
+    </details>
+    <h3>iPhone / iPad</h3>
+    <p data-text="installApple"></p>
+    <h3>Android</h3>
+    <p data-text="installAndroid"></p>
+    <!-- /web:install -->
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=kr-delivery-box&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <a href="./LICENSE" dir="ltr">© 2026 TaiOne · MIT License</a>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+</body>
+</html>

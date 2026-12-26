@@ -1,0 +1,1732 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="TaiOne">
+  <meta name="theme-color" content="#f5f3ec">
+  <meta name="description" content="Compare GS25 Half-Price, CU Budget Parcel, and Korea Post domestic parcel rates by cm dimensions and weight — 100% offline, zero ads.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Korea Parcel Rate Finder (KR)">
+  <meta property="og:description" content="Compare GS25 Half-Price, CU Budget Parcel, and Korea Post rates by cm dimensions and weight cleanly offline.">
+  <title>Korea Parcel Rate Finder</title>
+  <meta name="robots" content="noindex">
+  <style>
+:root {
+  --bg: #f5f3ec;
+  --surface: #fffef9;
+  --surface-muted: #eceae0;
+  --ink: #252b26;
+  --ink-soft: #545d55;
+  --accent: #2f5745;
+  --accent-soft: #e6efe9;
+  --warn: #8a4b16;
+  --warn-soft: #f7eee4;
+  --line: #dedbd0;
+  --radius: 14px;
+  --tap-min: 44px;
+  --top-gap: 32px;
+  font: 100%/1.5 system-ui, -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+@supports (height: 1svh) {
+  :root { --top-gap: clamp(28px, 4.5svh, 56px); }
+}
+
+@media (max-height: 500px) {
+  :root { --top-gap: 20px; }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: calc(env(safe-area-inset-top, 0px) + var(--top-gap)) max(14px, env(safe-area-inset-right)) max(18px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  justify-items: center;
+}
+
+main {
+  width: min(100%, 62rem);
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(1.08rem, 2.5vw, 1.32rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  overflow-wrap: anywhere;
+}
+
+.region-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.version-line {
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+  user-select: text;
+}
+
+.beta-tag, .byline {
+  color: var(--ink-soft);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+button, select, #offline {
+  min-width: var(--tap-min);
+  min-height: var(--tap-min);
+  font: inherit;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: var(--surface-muted);
+  color: inherit;
+  padding: 8px 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.14s ease, border-color 0.14s ease, filter 0.12s ease;
+}
+
+button:active {
+  filter: brightness(0.92);
+}
+
+:focus-visible {
+  outline: 3px solid #246454;
+  outline-offset: 2px;
+}
+
+#language {
+  min-width: max(7.4rem, 112px);
+  max-width: none;
+  white-space: nowrap;
+  font-size: 0.94rem;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+#help {
+  width: var(--tap-min);
+  padding: 0;
+  font-weight: 700;
+  background: var(--surface);
+  border-color: var(--line);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (min-width: 820px) {
+  .workspace {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 18px;
+  }
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.scope-note {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.field-label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  margin-bottom: 6px;
+}
+
+.preset-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  min-height: 38px;
+  min-width: 0;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  border-radius: 9px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  color: var(--ink);
+}
+
+@media (max-width: 819px) {
+  .chip {
+    min-height: 40px;
+  }
+}
+
+.chip.is-active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.dim-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.num-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.num-field span {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap-min);
+  padding: 8px 10px;
+  font: 600 1.05rem/1.2 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--ink);
+}
+
+input[type="number"]:focus {
+  outline: none;
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.metric-strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.metric-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+}
+
+.metric-key {
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.weight-zone-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .weight-zone-row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  }
+}
+
+.weight-input-wrap {
+  display: flex;
+  gap: 6px;
+  align-items: stretch;
+}
+
+.weight-input-wrap input {
+  flex: 1 1 auto;
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  gap: 3px;
+}
+
+.segmented button {
+  min-height: 38px;
+  min-width: 44px;
+  padding: 4px 10px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--ink-soft);
+}
+
+.segmented button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px #00000012;
+}
+
+.zone-toggle {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.zone-toggle button {
+  min-width: 0;
+  font-size: 0.84rem;
+  padding: 6px 8px;
+}
+
+.input-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding-top: 2px;
+}
+
+.btn-primary {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-secondary {
+  background: var(--surface-muted);
+  color: var(--ink);
+  font-weight: 600;
+  padding-inline: 16px;
+}
+
+.best-banner {
+  padding: 11px 13px;
+  border-radius: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  border: 1px solid #c9dcd0;
+}
+
+.best-banner.is-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+  border-color: #e4cbb2;
+}
+
+.best-banner.is-empty {
+  background: var(--bg);
+  color: var(--ink-soft);
+  border-color: var(--line);
+}
+
+.gauge-wrap {
+  padding: 4px 0 14px;
+}
+
+.gauge-track {
+  position: relative;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--surface-muted);
+}
+
+.gauge-fill {
+  height: 100%;
+  width: 0%;
+  max-width: 100%;
+  border-radius: 999px;
+  background: var(--accent);
+  transition: width 0.16s ease, background-color 0.16s ease;
+}
+
+.gauge-fill.is-warn {
+  background: var(--warn);
+}
+
+.gauge-mark {
+  position: absolute;
+  top: 10px;
+  transform: translateX(-50%);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.gauge-mark.m80 { left: 50%; }
+.gauge-mark.m100 { left: 62.5%; }
+.gauge-mark.m160 { left: 100%; transform: translateX(-100%); }
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rate-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.rate-card.is-best {
+  background: var(--surface);
+  border-color: var(--accent);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.rate-card.is-ineligible {
+  opacity: 0.78;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.card-title-row h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.mode-pill, .best-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.mode-pill {
+  background: var(--surface-muted);
+  color: var(--ink-soft);
+}
+
+.best-pill {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.card-limit {
+  margin: 3px 0 0;
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ink);
+  min-width: 5.5rem;
+  text-align: end;
+}
+
+.rate-card.is-best .price {
+  color: var(--accent);
+}
+
+.rate-card.is-ineligible .price {
+  font-size: 0.92rem;
+  color: var(--warn);
+}
+
+.card-detail {
+  margin: 6px 0 0;
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+}
+
+.rate-card.is-ineligible .card-detail {
+  color: var(--warn);
+}
+
+.disclaimer {
+  margin: 2px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+dialog {
+  color: inherit;
+  width: min(92vw, 31rem);
+  max-height: 86dvh;
+  overflow: auto;
+  border: 0;
+  border-radius: 18px;
+  background: var(--surface);
+  padding: 20px;
+}
+
+dialog::backdrop {
+  background: #262d294d;
+}
+
+.dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+dialog h2 { margin: 0; }
+dialog h3 { margin: 1rem 0 0.25rem; }
+dialog p { margin: 0.35rem 0; }
+
+.help-section {
+  margin-block: 0.75rem 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.93rem;
+  line-height: 1.55;
+}
+
+.region-notice {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.help-disclaimer {
+  margin-top: 0.65rem;
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: var(--bg);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+
+#offline {
+  display: block;
+  margin-top: 1rem;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  font-size: 0.92rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+}
+
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+
+footer a, summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#update[hidden] { display: none; }
+#update { max-width: 100%; padding: 8px 12px; border-radius: 10px; background: var(--surface-muted); overflow-wrap: anywhere; }
+#update:disabled { opacity: 0.6; }
+#updateStatus:not(:empty) { display: block; margin-block: 6px; font-size: 0.94rem; }
+
+#versions { margin-block: 1rem; border-block: 1px solid var(--line); overflow-wrap: anywhere; }
+#versions summary { display: list-item; margin: 0; padding-block: 12px; min-height: 46px; font-weight: 600; cursor: pointer; }
+#versions[open] { padding-bottom: 10px; }
+#versions p { margin: 6px 0 12px; font-size: 0.94rem; line-height: 1.5; }
+.current-version { font-weight: 600; }
+#pastVersions { list-style: none; padding: 0; margin: 0; }
+#pastVersions li { display: flex; align-items: center; gap: 6px; padding: 8px 0; border-top: 1px solid var(--line); flex-wrap: wrap; }
+#pastVersions div { flex: 1 0 6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#pastVersions time { display: block; font-weight: 400; font-size: 0.85rem; color: var(--ink-soft); }
+#pastVersions a, #allVersions { display: flex; align-items: center; justify-content: center; font: inherit; color: inherit; background: var(--surface-muted); text-decoration: none; padding: 8px 12px; border-radius: 12px; min-width: 48px; min-height: 44px; text-align: center; touch-action: manipulation; }
+#pastVersions span { display: flex; flex-wrap: wrap; gap: 6px; flex: 2 0 max-content; max-width: 100%; }
+#pastVersions a { flex: 1 0 auto; min-width: 4rem; max-width: 100%; overflow-wrap: break-word; }
+#allVersions { width: 100%; margin-top: 4px; cursor: pointer; }
+#versions [hidden] { display: none; }
+#versions :focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+
+#toast {
+  position: fixed;
+  inset: auto auto calc(env(safe-area-inset-bottom, 0px) + 18px) 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--surface);
+  font-size: 0.92rem;
+  max-width: min(92vw, 25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 20px #0003;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.18s ease;
+}
+
+#toast:popover-open, #toast.show {
+  opacity: 1;
+}
+
+#toastUndo {
+  pointer-events: auto;
+  min-height: 32px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+#toastUndo[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+  <main>
+    <header class="topbar">
+      <div class="title-block">
+        <div class="title-row">
+          <h1 id="appTitle" data-text="appName">Korea Parcel Rate Finder</h1>
+          <span class="region-badge" dir="ltr" data-text="regionBadge">KR</span>
+        </div>
+        <span class="version-line" dir="ltr"><small id="version"></small><small class="beta-tag"> · Beta</small><small class="byline"> by TaiOne</small></span>
+      </div>
+      <div class="top-actions">
+        <select id="language" aria-label="Language"></select>
+        <button id="help" type="button" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="panel input-panel" aria-labelledby="inputHeading">
+        <div class="panel-head">
+          <h2 id="inputHeading" data-text="inputHeading">Box Size &amp; Weight</h2>
+          <span class="scope-note" data-text="scopeShort">Korea Domestic</span>
+        </div>
+
+        <div class="preset-group" role="group" aria-labelledby="presetLabel">
+          <span id="presetLabel" class="field-label" data-text="presetLabel">Quick Box Presets</span>
+          <div class="preset-chips" id="presetChips">
+            <button type="button" class="chip" data-preset="pouch" data-text="presetPouch">Padded Mailer</button>
+            <button type="button" class="chip" data-preset="box1" data-text="presetBox1">Post #1</button>
+            <button type="button" class="chip" data-preset="box2" data-text="presetBox2">Post #2</button>
+            <button type="button" class="chip" data-preset="box3" data-text="presetBox3">Post #3</button>
+            <button type="button" class="chip" data-preset="box4" data-text="presetBox4">Post #4</button>
+            <button type="button" class="chip" data-preset="box5" data-text="presetBox5">Post #5</button>
+          </div>
+        </div>
+
+        <div class="dim-grid">
+          <label class="num-field" for="width">
+            <span data-text="widthLabel">Width (cm)</span>
+            <input id="width" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="27" autocomplete="off">
+          </label>
+          <label class="num-field" for="depth">
+            <span data-text="depthLabel">Depth (cm)</span>
+            <input id="depth" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="18" autocomplete="off">
+          </label>
+          <label class="num-field" for="height">
+            <span data-text="heightLabel">Height (cm)</span>
+            <input id="height" type="number" inputmode="decimal" min="0" max="300" step="0.5" value="15" autocomplete="off">
+          </label>
+        </div>
+
+        <div class="metric-strip" aria-live="polite">
+          <div class="metric-item">
+            <span class="metric-key" data-text="sumLabel">L+W+H Sum</span>
+            <strong id="sumReadout" class="tabular" dir="ltr">60.0 cm</strong>
+          </div>
+          <div class="metric-item">
+            <span class="metric-key" data-text="maxSideLabel">Longest Side</span>
+            <strong id="maxSideReadout" class="tabular" dir="ltr">27.0 cm</strong>
+          </div>
+        </div>
+
+        <div class="weight-zone-row">
+          <div class="weight-box">
+            <label class="field-label" for="weight" data-text="weightLabel">Weight</label>
+            <div class="weight-input-wrap">
+              <input id="weight" type="number" inputmode="decimal" min="0" max="50000" step="any" value="1200" autocomplete="off">
+              <div class="segmented unit-toggle" role="group" aria-label="Weight unit">
+                <button id="unitG" type="button" aria-pressed="true">g</button>
+                <button id="unitKg" type="button" aria-pressed="false">kg</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="zone-box">
+            <span class="field-label" data-text="zoneLabel">Route</span>
+            <div class="segmented zone-toggle" role="group" aria-labelledby="zoneLabel">
+              <button id="zoneSame" type="button" aria-pressed="true" data-text="zoneSame">Inland / Same</button>
+              <button id="zoneJeju" type="button" aria-pressed="false" data-text="zoneJeju">Jeju ↔ Mainland</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="input-actions">
+          <button id="shareResult" type="button" class="btn-primary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-text="shareAction">Copy / Share Result</span>
+          </button>
+          <button id="reset" type="button" class="btn-secondary" data-text="clear">Reset</button>
+        </div>
+      </section>
+
+      <section class="panel results-panel" aria-labelledby="resultsHeading">
+        <div class="panel-head">
+          <h2 id="resultsHeading" data-text="resultsHeading">Estimated Rates</h2>
+          <span id="weightSummary" class="scope-note tabular" dir="ltr">1.20 kg</span>
+        </div>
+
+        <div id="bestBanner" class="best-banner" role="status" aria-live="polite"></div>
+
+        <div class="gauge-wrap" aria-hidden="true">
+          <div class="gauge-track">
+            <div id="gaugeFill" class="gauge-fill"></div>
+            <span class="gauge-mark m80">80</span>
+            <span class="gauge-mark m100">100</span>
+            <span class="gauge-mark m160">160 cm</span>
+          </div>
+        </div>
+
+        <div id="cards" class="cards">
+          <article class="rate-card" id="card-cu" data-carrier="cu">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="cuName">CU Budget Parcel</h3>
+                  <span class="mode-pill" data-text="cvsPickup">Store Pickup</span>
+                  <span class="best-pill" id="badge-cu" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="cuLimit">Max 100 cm · 5 kg · &lt;100 cm/side</p>
+              </div>
+              <output id="price-cu" class="price tabular" dir="ltr">2,700₩</output>
+            </div>
+            <p id="detail-cu" class="card-detail"></p>
+          </article>
+
+          <article class="rate-card" id="card-gs25" data-carrier="gs25">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="gsName">GS25 Half-Price</h3>
+                  <span class="mode-pill" data-text="cvsPickup">Store Pickup</span>
+                  <span class="best-pill" id="badge-gs25" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="gsLimit">Max 80 cm · 5 kg · Value ≤ ₩500k</p>
+              </div>
+              <output id="price-gs25" class="price tabular" dir="ltr">2,700₩</output>
+            </div>
+            <p id="detail-gs25" class="card-detail"></p>
+          </article>
+
+          <article class="rate-card" id="card-post" data-carrier="post">
+            <div class="card-top">
+              <div>
+                <div class="card-title-row">
+                  <h3 data-text="postName">Korea Post Registered</h3>
+                  <span class="mode-pill" data-text="doorDelivery">Door-to-Door</span>
+                  <span class="best-pill" id="badge-post" hidden data-text="bestBadge">Lowest</span>
+                </div>
+                <p class="card-limit" data-text="postLimit">Max 160 cm · 30 kg · Max side 100 cm</p>
+              </div>
+              <output id="price-post" class="price tabular" dir="ltr">4,000₩</output>
+            </div>
+            <p id="detail-post" class="card-detail"></p>
+          </article>
+        </div>
+
+        <p class="disclaimer" data-text="disclaimer">For local reference only (not formal legal or commercial advice). Based on 2025–2026 public rate tables (Korea Post Domestic Parcel Notice, GS25 CVSnet, CUpost). Actual store/app discounts or surcharges may differ.</p>
+      </section>
+    </div>
+  </main>
+
+  <dialog aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
+      <h2 id="guide" data-text="help">Help</h2>
+      <button id="close" aria-label="Close">×</button>
+    </form>
+
+    <div class="help-section">
+      <p class="region-notice" data-text="regionNotice"></p>
+      <p data-text="helpMeasure"></p>
+      <p data-text="helpCarriers"></p>
+      <p data-text="helpExtra"></p>
+      <p class="help-disclaimer" data-text="disclaimer"></p>
+    </div>
+
+    <p data-text="fixedVersion"></p>
+
+    <footer>
+      <p data-text="author"></p>
+      <div class="footer-links">
+        <a id="feedback" href="https://peterkuo.github.io/webApps/feedback/?app=kr-delivery-box&amp;lang=en" target="_blank" rel="noopener noreferrer" data-text="feedback">Report issue / suggestion / wish</a>
+        <details dir="ltr" lang="en"><summary>© 2026 TaiOne · MIT License</summary><pre>MIT License
+
+Copyright (c) 2026 TaiOne
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.</pre></details>
+      </div>
+    </footer>
+  </dialog>
+
+  <div id="toast" popover="manual" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button id="toastUndo" type="button" hidden data-text="undo">Undo</button>
+  </div>
+<script>
+const RELEASE = 'v001';
+</script>
+<script>
+'use strict';
+
+// (A)-class hard-region-locked app (KR): UI supports Korean (ko) and English (en);
+// all other browser languages safely fall back to English (en).
+const messages = {
+  "en": {
+    "name": "English",
+    "appName": "Korea Parcel Rate Finder",
+    "regionBadge": "KR",
+    "scopeShort": "Korea Domestic",
+    "inputHeading": "Box Size & Weight",
+    "presetLabel": "Quick Box Presets",
+    "presetPouch": "Padded Mailer",
+    "presetBox1": "Post #1",
+    "presetBox2": "Post #2",
+    "presetBox3": "Post #3",
+    "presetBox4": "Post #4",
+    "presetBox5": "Post #5",
+    "widthLabel": "Width (cm)",
+    "depthLabel": "Depth (cm)",
+    "heightLabel": "Height (cm)",
+    "sumLabel": "L+W+H Sum",
+    "maxSideLabel": "Longest Side",
+    "weightLabel": "Weight",
+    "zoneLabel": "Route",
+    "zoneSame": "Inland / Same",
+    "zoneJeju": "Jeju ↔ Mainland",
+    "shareAction": "Copy / Share Result",
+    "resultsHeading": "Estimated Rates",
+    "cuName": "CU Budget Parcel",
+    "gsName": "GS25 Half-Price",
+    "postName": "Korea Post Registered",
+    "cvsPickup": "Store Pickup",
+    "doorDelivery": "Door-to-Door",
+    "bestBadge": "Lowest",
+    "cuLimit": "Max 100 cm · 5 kg · <100 cm/side",
+    "gsLimit": "Max 80 cm · 5 kg · Value ≤ ₩500k",
+    "postLimit": "Max 160 cm · 30 kg · Max side 100 cm",
+    "ineligible": "Ineligible",
+    "enterPrompt": "Enter positive dimensions (cm) and weight to compare rates.",
+    "allExceeded": "Exceeds all parcel limits (max 160 cm sum, 100 cm/side, 30 kg).",
+    "bestSummary": "Lowest: {carrier} · {price}",
+    "saveVsPost": " (saves {diff} vs Korea Post)",
+    "postOnlyNote": " (CVS 5 kg / size limit exceeded)",
+    "reasonSum": "L+W+H {sum} cm exceeds {limit} cm",
+    "reasonSide": "Longest side {side} cm exceeds {limit} cm",
+    "reasonWeight": "Weight {wt} exceeds {limit}",
+    "cvsSameEta": "Store pickup ~2–5 days (no Sun/holidays) · Tier: {tier}",
+    "gsSameEta": "Store pickup ~3–4 days · Tier: {tier} (+₩500 if >₩300k)",
+    "cvsJejuEta": "Jeju ↔ Mainland ~5–7 days · Tier: {tier}",
+    "postEtaSame": "Next-day delivery · Basis: {basis} · 3% pre-reg ≈ {pre}",
+    "postEtaJeju": "Next-day Jeju air · Basis: {basis} (D+2 regular: {regular})",
+    "basisWeight": "Weight ({tier})",
+    "basisSize": "Box size ({tier})",
+    "basisBoth": "Weight & size ({tier})",
+    "copiedToast": "Comparison copied to clipboard",
+    "resetToast": "Inputs reset",
+    "undo": "Undo",
+    "shareFailed": "Unable to share; copy text manually",
+    "regionNotice": "Applicable Region: South Korea (KR) domestic parcel services only.",
+    "helpMeasure": "Measure **width, depth, and height (cm)** plus **weight (g or kg)**. CVS parcels charge by weight up to their box-sum cap, while Korea Post applies the **higher tier between weight and box sum**.",
+    "helpCarriers": "**CU Budget Parcel** allows up to **100 cm / 5 kg** (from ₩1,800). **GS25 Half-Price** allows up to **80 cm / 5 kg** (from ₩1,900; +₩500 surcharge above ₩300k value). **Korea Post Counter Registered** handles up to **160 cm / 30 kg** (max single side **100 cm**, from ₩4,000).",
+    "helpExtra": "Tip: **Korea Post pre-registration (간편사전접수)** offers a 3% discount. **CU & GS25** require the recipient to collect at their chosen convenience store.",
+    "disclaimer": "For local reference only (not formal legal or commercial advice). Based on 2025–2026 public rate tables (Korea Post Domestic Parcel Notice, GS25 CVSnet, CUpost). Actual fees may vary with app discounts, remote island surcharges, or high-value fees.",
+    "pastTitle": "Version history",
+    "pastCurrent": "Current version",
+    "pastHint": "Open a fixed version in a new tab with separate settings, or download its HTML file. Your current app stays unchanged.",
+    "openPast": "Open",
+    "savePast": "Download",
+    "pastAll": "Show all versions",
+    "pastLoading": "Loading…",
+    "pastEmpty": "No earlier versions available.",
+    "pastUnavailable": "Connect to the internet and reopen version history to retry.",
+    "language": "Language",
+    "auto": "Automatic",
+    "help": "Help",
+    "close": "Close",
+    "installApple": "In Safari, tap Share → Add to Home Screen → Add.",
+    "installAndroid": "In Chrome, open the ⋮ menu and choose Install or Add to Home screen. Follow the prompts.",
+    "download": "Download offline HTML",
+    "browserUpdates": "Your browser checks for updates when you open this page.",
+    "updates": "To update this installed app, select “Check for updates and install”. The new version takes effect next time you open it.",
+    "downloadHelp": "Save the current version as an offline HTML file. This does not update the installed app. Download again for a newer version.",
+    "fixedVersion": "The HTML file never updates itself, even online. Download it again for a newer version.",
+    "author": "TaiOne sounds like Taiwan. If these little tools make your day a bit easier, I hope they’ll bring Taiwan a little closer to your heart.",
+    "feedback": "Report issue / suggestion / wish",
+    "clear": "Reset",
+    "checkUpdate": "Check for updates and install",
+    "checking": "Checking…",
+    "latest": "Already up to date.",
+    "updated": "Update saved. It will apply next time you open the app.",
+    "updateFailed": "Update failed. Try again when online."
+  },
+  "ko": {
+    "name": "한국어",
+    "appName": "편의점 반값택배·우체국 비교",
+    "regionBadge": "KR",
+    "scopeShort": "대한민국 국내택배",
+    "inputHeading": "상자 크기 · 무게",
+    "presetLabel": "자주 쓰는 규격 바로 입력",
+    "presetPouch": "에어캡 봉투",
+    "presetBox1": "우체국 1호",
+    "presetBox2": "우체국 2호",
+    "presetBox3": "우체국 3호",
+    "presetBox4": "우체국 4호",
+    "presetBox5": "우체국 5호",
+    "widthLabel": "가로 (cm)",
+    "depthLabel": "세로 (cm)",
+    "heightLabel": "높이 (cm)",
+    "sumLabel": "세 변의 합",
+    "maxSideLabel": "최장변",
+    "weightLabel": "무게",
+    "zoneLabel": "배송 구간",
+    "zoneSame": "내륙·동일권",
+    "zoneJeju": "내륙 ↔ 제주",
+    "shareAction": "비교 결과 복사·공유",
+    "resultsHeading": "예상 요금 비교",
+    "cuName": "CU 알뜰택배",
+    "gsName": "GS25 반값택배",
+    "postName": "우체국 창구 등기소포",
+    "cvsPickup": "점포 수령",
+    "doorDelivery": "문앞 배송",
+    "bestBadge": "최저가",
+    "cuLimit": "합 100cm 이하 · 5kg 이하 · 한 변 100cm 미만",
+    "gsLimit": "합 80cm 이하 · 5kg 이하 · 가액 50만원 이하",
+    "postLimit": "합 160cm 이하 · 30kg 이하 · 한 변 100cm 이내",
+    "ineligible": "규격 초과",
+    "enterPrompt": "가로·세로·높이(cm)와 무게를 입력하면 요금이 바로 비교됩니다.",
+    "allExceeded": "모든 택배 최대 규격 초과 (세 변 합 160cm · 한 변 100cm · 30kg 이내)",
+    "bestSummary": "예상 최저가: {carrier} · {price}",
+    "saveVsPost": " (우체국 대비 {diff} 절약)",
+    "postOnlyNote": " (편의점 반값/알뜰 규격 초과)",
+    "reasonSum": "세 변 합 {sum}cm가 제한({limit}cm)을 초과함",
+    "reasonSide": "최장변 {side}cm가 제한({limit}cm)을 초과함",
+    "reasonWeight": "무게 {wt}가 제한({limit})을 초과함",
+    "cvsSameEta": "점포 수령 2~5일(일·명절 제외) · 구간 {tier}",
+    "gsSameEta": "점포 수령 3~4일 · 구간 {tier} (가액 30만원 초과 시 +500원)",
+    "cvsJejuEta": "내륙↔제주 점포 수령 5~7일 · 구간 {tier}",
+    "postEtaSame": "익일배달 · 적용: {basis} · 간편사전접수 3%↓ 약 {pre}",
+    "postEtaJeju": "제주 익일 항공 · 적용: {basis} (D+2 보통은 {regular})",
+    "basisWeight": "중량 {tier}",
+    "basisSize": "크기 {tier}",
+    "basisBoth": "중량·크기 {tier}",
+    "copiedToast": "비교 결과를 복사했습니다",
+    "resetToast": "입력값을 초기화했습니다",
+    "undo": "되돌리기",
+    "shareFailed": "복사에 실패했습니다. 직접 선택해 복사해 주세요.",
+    "regionNotice": "적용 대상: 대한민국(KR) 국내 택배 요금 기준 전용입니다.",
+    "helpMeasure": "상자의 **가로·세로·높이(cm)**와 **무게(g 또는 kg)**를 입력하면 즉시 비교됩니다. 편의점 반값/알뜰택배는 최대 규격 이내일 때 **무게 구간**으로만 부과되며, 우체국 소포는 **중량과 크기(세 변의 합) 중 더 높은 단계**가 적용됩니다.",
+    "helpCarriers": "**CU 알뜰택배**는 합 **100cm·5kg 이하**(1,800원~), **GS25 반값택배**는 합 **80cm·5kg 이하**(1,900원~, 30만원 초과 시 고가할증 500원), **우체국 창구 등기소포**는 합 **160cm·한 변 100cm·30kg 이하**(4,000원~)까지 접수 가능합니다.",
+    "helpExtra": "참고: 우체국 **간편사전접수** 시 기본 3% 할인이 적용됩니다. **CU·GS25 반값택배**는 받는 사람이 지정 편의점에 직접 방문해 수령해야 합니다.",
+    "disclaimer": "본 계산 결과는 2025~2026년 공개 요금표(과학기술정보통신부 고시 국내소포 요금표·GS네트웍스·CU포스트 기준)를 바탕으로 한 본기 참고용 시뮬레이션이며, 공식 운임·법률·계약적 효력을 갖지 않습니다. 앱 사전예약 할인·도서산간 할증·고가 할증 등에 따라 실제 결제 금액은 달라질 수 있습니다.",
+    "pastTitle": "버전 기록",
+    "pastCurrent": "현재 버전",
+    "pastHint": "이전 버전은 새 탭에서 열리며 자동으로 업데이트되지 않습니다. 설정은 별도로 저장되며 현재 버전에는 영향을 주지 않습니다. HTML 파일도 받을 수 있습니다.",
+    "openPast": "열기",
+    "savePast": "다운로드",
+    "pastAll": "모든 버전 표시",
+    "pastLoading": "불러오는 중…",
+    "pastEmpty": "사용 가능한 이전 버전이 없습니다.",
+    "pastUnavailable": "인터넷 연결을 확인하고 버전 기록을 다시 여세요.",
+    "language": "언어",
+    "auto": "자동 감지",
+    "help": "도움말",
+    "close": "닫기",
+    "installApple": "Safari에서 공유 → 홈 화면에 추가 → 추가를 탭하세요.",
+    "installAndroid": "Chrome에서 ⋮ 메뉴를 열고 설치 또는 홈 화면에 추가를 선택한 다음 화면 안내를 따르세요.",
+    "download": "오프라인 HTML 다운로드",
+    "browserUpdates": "브라우저에서는 열 때마다 업데이트를 확인합니다.",
+    "updates": "설치된 앱은 ‘업데이트 확인 및 설치’를 누를 때만 업데이트됩니다. 다음 실행부터 적용됩니다.",
+    "downloadHelp": "현재 버전을 오프라인 HTML로 저장합니다. 설치된 앱은 업데이트되지 않습니다. 업데이트 후 다시 다운로드하세요.",
+    "fixedVersion": "HTML 파일은 인터넷에 연결해도 자동으로 업데이트되지 않습니다. 새 버전은 다시 다운로드하세요.",
+    "author": "TaiOne은 대만의 영어 이름인 Taiwan과 발음이 비슷해요. 이 작은 도구들이 마음에 드셨다면 대만도 조금 더 좋아해 주시면 좋겠어요.",
+    "feedback": "문제 신고 / 제안 / 새 앱 요청",
+    "clear": "초기화",
+    "checkUpdate": "업데이트 확인 및 설치",
+    "checking": "확인 중…",
+    "latest": "최신 버전입니다.",
+    "updated": "새 버전은 다음에 열 때 적용됩니다.",
+    "updateFailed": "업데이트에 실패했습니다. 연결을 확인하고 다시 시도하세요."
+  }
+};
+
+function matchLanguage(tag) {
+  if (!tag) return;
+  const [base] = String(tag).toLowerCase().replaceAll('_', '-').split('-');
+  if (Object.hasOwn(messages, base)) return base;
+}
+
+function detectLanguage(preferences, language) {
+  const primary = preferences?.[0] || language;
+  return matchLanguage(primary) || 'en';
+}
+
+if (typeof module !== 'undefined') module.exports = { messages, matchLanguage, detectLanguage };
+</script>
+<script>
+'use strict';
+
+const el = id => document.getElementById(id);
+const langStorageKey = 'kr-delivery-box.language';
+const stateStorageKey = 'kr-delivery-box.state.v1';
+const language = el('language');
+const dialog = document.querySelector('dialog');
+const toast = el('toast');
+const toastText = el('toastText');
+const toastUndo = el('toastUndo');
+
+let toastTimer = 0;
+let undoSnapshot = null;
+
+function hideToast() {
+  clearTimeout(toastTimer);
+  if (!toast) return;
+  toast.classList.remove('show');
+  if (toastUndo) toastUndo.hidden = true;
+  if (typeof toast.hidePopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+  }
+}
+
+function showToast(message, options = {}) {
+  if (!toast || !toastText) return;
+  const durationMs = options.durationMs ?? 1800;
+  clearTimeout(toastTimer);
+  toastText.textContent = String(message ?? '');
+  if (toastUndo) {
+    toastUndo.hidden = !options.onUndo;
+    toastUndo.onclick = options.onUndo
+      ? () => {
+          const fn = options.onUndo;
+          hideToast();
+          fn();
+        }
+      : null;
+  }
+  if (typeof toast.showPopover === 'function') {
+    try { if (toast.matches(':popover-open')) toast.hidePopover(); } catch {}
+    try { toast.showPopover(); } catch {}
+  }
+  toast.classList.add('show');
+  toastTimer = setTimeout(hideToast, durationMs);
+}
+
+const PRESETS = {
+  pouch: { width: 25, depth: 18, height: 4, weight: 350, unit: 'g' },
+  box1: { width: 22, depth: 19, height: 9, weight: 800, unit: 'g' },
+  box2: { width: 27, depth: 18, height: 15, weight: 1.8, unit: 'kg' },
+  box3: { width: 34, depth: 25, height: 21, weight: 4, unit: 'kg' },
+  box4: { width: 41, depth: 31, height: 28, weight: 8, unit: 'kg' },
+  box5: { width: 48, depth: 38, height: 34, weight: 15, unit: 'kg' }
+};
+
+const DEFAULT_STATE = {
+  schemaVersion: 1,
+  width: 27,
+  depth: 18,
+  height: 15,
+  weight: 1200,
+  unit: 'g',
+  zone: 'same'
+};
+
+function sanitizeNumber(v, fallback, min = 0, max = 50000) {
+  const n = Number(v);
+  if (!Number.isFinite(n) || n < min || n > max) return fallback;
+  return n;
+}
+
+function loadSavedState() {
+  try {
+    const raw = localStorage.getItem(stateStorageKey);
+    if (!raw) return { ...DEFAULT_STATE };
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object') return { ...DEFAULT_STATE };
+    return {
+      schemaVersion: 1,
+      width: sanitizeNumber(parsed.width, DEFAULT_STATE.width, 0, 300),
+      depth: sanitizeNumber(parsed.depth, DEFAULT_STATE.depth, 0, 300),
+      height: sanitizeNumber(parsed.height, DEFAULT_STATE.height, 0, 300),
+      weight: sanitizeNumber(parsed.weight, DEFAULT_STATE.weight, 0, 50000),
+      unit: parsed.unit === 'kg' ? 'kg' : 'g',
+      zone: parsed.zone === 'jeju' ? 'jeju' : 'same'
+    };
+  } catch {
+    return { ...DEFAULT_STATE };
+  }
+}
+
+function readHashState() {
+  const hash = typeof location !== 'undefined' ? location.hash : '';
+  if (!hash || hash.length < 2) return null;
+  const params = new URLSearchParams(hash.slice(1));
+  if (![...params.keys()].some(k => ['w', 'd', 'h', 'wt', 'u', 'z'].includes(k))) return null;
+  const base = loadSavedState();
+  return {
+    schemaVersion: 1,
+    width: params.has('w') ? sanitizeNumber(params.get('w'), base.width, 0, 300) : base.width,
+    depth: params.has('d') ? sanitizeNumber(params.get('d'), base.depth, 0, 300) : base.depth,
+    height: params.has('h') ? sanitizeNumber(params.get('h'), base.height, 0, 300) : base.height,
+    weight: params.has('wt') ? sanitizeNumber(params.get('wt'), base.weight, 0, 50000) : base.weight,
+    unit: params.get('u') === 'kg' ? 'kg' : (params.get('u') === 'g' ? 'g' : base.unit),
+    zone: params.get('z') === 'jeju' ? 'jeju' : (params.get('z') === 'same' ? 'same' : base.zone)
+  };
+}
+
+let fromExternalHash = false;
+let state = (() => {
+  const h = readHashState();
+  if (h) {
+    fromExternalHash = true;
+    return h;
+  }
+  return loadSavedState();
+})();
+
+function saveState() {
+  if (fromExternalHash) return;
+  try {
+    localStorage.setItem(stateStorageKey, JSON.stringify({ ...state, schemaVersion: 1 }));
+  } catch {}
+}
+
+// Pure rate computation engine (2025-2026 official published rates).
+const POST_TIERS = [
+  { maxG: 3000, maxCm: 80, same: 4000, jeju: 6500, wLabel: '~3kg', sLabel: '~80cm' },
+  { maxG: 5000, maxCm: 100, same: 4500, jeju: 7000, wLabel: '3~5kg', sLabel: '80~100cm' },
+  { maxG: 7000, maxCm: 120, same: 5000, jeju: 7500, wLabel: '5~7kg', sLabel: '100~120cm' },
+  { maxG: 10000, maxCm: 160, same: 6000, jeju: 8500, wLabel: '7~10kg', sLabel: '120~160cm' },
+  { maxG: 15000, maxCm: 160, same: 7000, jeju: 9500, wLabel: '10~15kg', sLabel: '120~160cm' },
+  { maxG: 20000, maxCm: 160, same: 8000, jeju: 10500, wLabel: '15~20kg', sLabel: '120~160cm' },
+  { maxG: 25000, maxCm: 160, same: 11000, jeju: 13500, wLabel: '20~25kg', sLabel: '120~160cm' },
+  { maxG: 30000, maxCm: 160, same: 13000, jeju: 15500, wLabel: '25~30kg', sLabel: '120~160cm' }
+];
+
+function computeRates({ width, depth, height, weight, unit, zone }) {
+  const w = Number(width) || 0;
+  const d = Number(depth) || 0;
+  const h = Number(height) || 0;
+  const rawWeight = Number(weight) || 0;
+  const weightGrams = Math.round((unit === 'kg' ? rawWeight * 1000 : rawWeight) * 1000) / 1000;
+  const sumCm = Math.round((w + d + h) * 10) / 10;
+  const maxSideCm = Math.round(Math.max(w, d, h) * 10) / 10;
+  const valid = w > 0 && d > 0 && h > 0 && weightGrams > 0;
+
+  if (!valid) {
+    return { valid: false, sumCm, maxSideCm, weightGrams, cu: null, gs25: null, post: null, bestKey: null };
+  }
+
+  // CU Budget Parcel: sum <= 100 cm, maxSide < 100 cm, weight <= 5000 g
+  const cuReasons = [];
+  if (sumCm > 100) cuReasons.push({ type: 'sum', limit: 100 });
+  if (maxSideCm >= 100) cuReasons.push({ type: 'side', limit: 100 });
+  if (weightGrams > 5000) cuReasons.push({ type: 'weight', limitG: 5000 });
+  let cu = { eligible: cuReasons.length === 0, reasons: cuReasons, price: null, tier: '' };
+  if (cu.eligible) {
+    if (weightGrams <= 500) {
+      cu.tier = '~500g';
+      cu.price = zone === 'jeju' ? 3500 : 1800;
+    } else if (weightGrams <= 1000) {
+      cu.tier = '500g~1kg';
+      cu.price = zone === 'jeju' ? 3800 : 2100;
+    } else {
+      cu.tier = '1~5kg';
+      cu.price = zone === 'jeju' ? 4400 : 2700;
+    }
+  }
+
+  // GS25 Half-Price: sum <= 80 cm, weight <= 5000 g
+  const gsReasons = [];
+  if (sumCm > 80) gsReasons.push({ type: 'sum', limit: 80 });
+  if (weightGrams > 5000) gsReasons.push({ type: 'weight', limitG: 5000 });
+  let gs25 = { eligible: gsReasons.length === 0, reasons: gsReasons, price: null, tier: '' };
+  if (gs25.eligible) {
+    if (weightGrams <= 500) {
+      gs25.tier = '~500g';
+      gs25.price = zone === 'jeju' ? 3600 : 1900;
+    } else if (weightGrams <= 1000) {
+      gs25.tier = '500g~1kg';
+      gs25.price = zone === 'jeju' ? 4000 : 2300;
+    } else {
+      gs25.tier = '1~5kg';
+      gs25.price = zone === 'jeju' ? 4400 : 2700;
+    }
+  }
+
+  // Korea Post Registered Counter Parcel: sum <= 160 cm, maxSide <= 100 cm, weight <= 30000 g
+  const postReasons = [];
+  if (sumCm > 160) postReasons.push({ type: 'sum', limit: 160 });
+  if (maxSideCm > 100) postReasons.push({ type: 'side', limit: 100 });
+  if (weightGrams > 30000) postReasons.push({ type: 'weight', limitG: 30000 });
+  let post = { eligible: postReasons.length === 0, reasons: postReasons, price: null, regularPrice: null, preRegPrice: null, basis: '', basisTier: '' };
+  if (post.eligible) {
+    const wIdx = POST_TIERS.findIndex(t => weightGrams <= t.maxG);
+    let sIdx = 3;
+    if (sumCm <= 80) sIdx = 0;
+    else if (sumCm <= 100) sIdx = 1;
+    else if (sumCm <= 120) sIdx = 2;
+    const idx = Math.max(wIdx, sIdx);
+    const tier = POST_TIERS[idx];
+    post.regularPrice = tier.same;
+    post.price = zone === 'jeju' ? tier.jeju : tier.same;
+    post.preRegPrice = Math.round((post.price * 0.97) / 10) * 10;
+    if (wIdx > sIdx) {
+      post.basis = 'weight';
+      post.basisTier = tier.wLabel;
+    } else if (sIdx > wIdx) {
+      post.basis = 'size';
+      post.basisTier = tier.sLabel;
+    } else {
+      post.basis = 'both';
+      post.basisTier = tier.wLabel + ' · ' + tier.sLabel;
+    }
+  }
+
+  const eligible = [
+    { key: 'cu', item: cu },
+    { key: 'gs25', item: gs25 },
+    { key: 'post', item: post }
+  ].filter(x => x.item.eligible);
+
+  let bestPrice = Infinity;
+  for (const x of eligible) {
+    if (x.item.price < bestPrice) bestPrice = x.item.price;
+  }
+  const bestKeys = eligible.filter(x => x.item.price === bestPrice).map(x => x.key);
+
+  return { valid: true, sumCm, maxSideCm, weightGrams, cu, gs25, post, bestPrice, bestKeys };
+}
+
+function activeLang() {
+  return choice || detectLanguage(navigator.languages, navigator.language);
+}
+
+function formatWon(amount, lang) {
+  const num = Number(amount).toLocaleString(lang === 'ko' ? 'ko-KR' : 'en-US');
+  return lang === 'ko' ? `${num}원` : `₩${num}`;
+}
+
+function formatWeight(grams) {
+  if (grams >= 1000) {
+    const kg = Math.round((grams / 1000) * 100) / 100;
+    return `${kg} kg`;
+  }
+  return `${Math.round(grams)} g`;
+}
+
+function formatReasons(reasons, res, t) {
+  return reasons.map(r => {
+    if (r.type === 'sum') return t.reasonSum.replace('{sum}', res.sumCm).replace('{limit}', r.limit);
+    if (r.type === 'side') return t.reasonSide.replace('{side}', res.maxSideCm).replace('{limit}', r.limit);
+    return t.reasonWeight.replace('{wt}', formatWeight(res.weightGrams)).replace('{limit}', formatWeight(r.limitG));
+  }).join(' · ');
+}
+
+function render() {
+  const lang = activeLang();
+  const t = messages[lang];
+  const res = computeRates(state);
+
+  // Sync inputs if needed (avoid overwriting active typing cursor unless preset/reset)
+  el('sumReadout').textContent = `${res.sumCm.toFixed(1)} cm`;
+  el('maxSideReadout').textContent = `${res.maxSideCm.toFixed(1)} cm`;
+  el('weightSummary').textContent = res.weightGrams > 0 ? formatWeight(res.weightGrams) : '0 g';
+
+  el('unitG').setAttribute('aria-pressed', String(state.unit === 'g'));
+  el('unitKg').setAttribute('aria-pressed', String(state.unit === 'kg'));
+  el('zoneSame').setAttribute('aria-pressed', String(state.zone === 'same'));
+  el('zoneJeju').setAttribute('aria-pressed', String(state.zone === 'jeju'));
+
+  // Highlight matching preset chip
+  for (const btn of document.querySelectorAll('#presetChips .chip')) {
+    const p = PRESETS[btn.dataset.preset];
+    const pGrams = p.unit === 'kg' ? p.weight * 1000 : p.weight;
+    const matched = Number(state.width) === p.width &&
+      Number(state.depth) === p.depth &&
+      Number(state.height) === p.height &&
+      Math.round(res.weightGrams) === Math.round(pGrams);
+    btn.classList.toggle('is-active', matched);
+  }
+
+  // Gauge fill (up to 160 cm)
+  const fill = el('gaugeFill');
+  const pct = Math.min(100, (res.sumCm / 160) * 100);
+  fill.style.width = `${pct}%`;
+  fill.classList.toggle('is-warn', res.sumCm > 160 || res.maxSideCm > 100);
+
+  const banner = el('bestBanner');
+  banner.classList.remove('is-warn', 'is-empty');
+
+  if (!res.valid) {
+    banner.classList.add('is-empty');
+    banner.textContent = t.enterPrompt;
+    for (const key of ['cu', 'gs25', 'post']) {
+      el(`card-${key}`).classList.remove('is-best', 'is-ineligible');
+      el(`badge-${key}`).hidden = true;
+      el(`price-${key}`).textContent = '—';
+      el(`detail-${key}`).textContent = '';
+    }
+    return;
+  }
+
+  // Render each carrier card
+  const renderCard = (key, data, detailText) => {
+    const card = el(`card-${key}`);
+    const badge = el(`badge-${key}`);
+    const priceEl = el(`price-${key}`);
+    const detailEl = el(`detail-${key}`);
+    const isBest = data.eligible && res.bestKeys.includes(key);
+    card.classList.toggle('is-best', isBest);
+    card.classList.toggle('is-ineligible', !data.eligible);
+    badge.hidden = !isBest;
+    if (data.eligible) {
+      priceEl.textContent = formatWon(data.price, lang);
+      detailEl.textContent = detailText;
+    } else {
+      priceEl.textContent = t.ineligible;
+      detailEl.textContent = formatReasons(data.reasons, res, t);
+    }
+  };
+
+  const cuDetail = state.zone === 'jeju'
+    ? t.cvsJejuEta.replace('{tier}', res.cu.tier)
+    : t.cvsSameEta.replace('{tier}', res.cu.tier);
+  renderCard('cu', res.cu, cuDetail);
+
+  const gsDetail = state.zone === 'jeju'
+    ? t.cvsJejuEta.replace('{tier}', res.gs25.tier)
+    : t.gsSameEta.replace('{tier}', res.gs25.tier);
+  renderCard('gs25', res.gs25, gsDetail);
+
+  let postDetail = '';
+  if (res.post.eligible) {
+    const basisMap = { weight: t.basisWeight, size: t.basisSize, both: t.basisBoth };
+    const basisStr = basisMap[res.post.basis].replace('{tier}', res.post.basisTier);
+    postDetail = state.zone === 'jeju'
+      ? t.postEtaJeju.replace('{basis}', basisStr).replace('{regular}', formatWon(res.post.regularPrice, lang))
+      : t.postEtaSame.replace('{basis}', basisStr).replace('{pre}', formatWon(res.post.preRegPrice, lang));
+  }
+  renderCard('post', res.post, postDetail);
+
+  if (res.bestKeys.length === 0) {
+    banner.classList.add('is-warn');
+    banner.textContent = t.allExceeded;
+  } else {
+    const nameMap = { cu: t.cuName, gs25: t.gsName, post: t.postName };
+    const bestNames = res.bestKeys.map(k => nameMap[k]).join(' / ');
+    let msg = t.bestSummary
+      .replace('{carrier}', bestNames)
+      .replace('{price}', formatWon(res.bestPrice, lang));
+    if (res.post.eligible && res.bestPrice < res.post.price) {
+      msg += t.saveVsPost.replace('{diff}', formatWon(res.post.price - res.bestPrice, lang));
+    } else if (res.bestKeys.length === 1 && res.bestKeys[0] === 'post') {
+      msg += t.postOnlyNote;
+    }
+    banner.textContent = msg;
+  }
+}
+
+function syncInputsFromState() {
+  el('width').value = state.width;
+  el('depth').value = state.depth;
+  el('height').value = state.height;
+  el('weight').value = state.weight;
+}
+
+function buildSharePayload() {
+  const lang = activeLang();
+  const t = messages[lang];
+  const res = computeRates(state);
+  const url = location.protocol === 'file:'
+    ? ''
+    : (() => {
+        const u = new URL(location.href);
+        u.hash = new URLSearchParams({
+          w: String(state.width),
+          d: String(state.depth),
+          h: String(state.height),
+          wt: String(state.weight),
+          u: state.unit,
+          z: state.zone
+        }).toString();
+        return u.toString();
+      })();
+
+  const lines = [
+    `${t.appName} (${t.zoneSame && state.zone === 'jeju' ? t.zoneJeju : t.zoneSame})`,
+    `${state.width} × ${state.depth} × ${state.height} cm (${t.sumLabel} ${res.sumCm} cm) · ${formatWeight(res.weightGrams)}`,
+    `- ${t.cuName}: ${res.cu?.eligible ? formatWon(res.cu.price, lang) : t.ineligible}`,
+    `- ${t.gsName}: ${res.gs25?.eligible ? formatWon(res.gs25.price, lang) : t.ineligible}`,
+    `- ${t.postName}: ${res.post?.eligible ? formatWon(res.post.price, lang) : t.ineligible}`
+  ];
+  if (url) lines.push(url);
+  return { title: t.appName, text: lines.join('\n'), url };
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch { ok = false; }
+  ta.remove();
+  return ok;
+}
+
+// Language setup (follows webapp-kit contract)
+let choice = matchLanguage(new URLSearchParams(location.search).get('lang'));
+try { choice ||= matchLanguage(localStorage.getItem(langStorageKey)); } catch {}
+el('version').textContent = RELEASE;
+language.add(new Option('', 'auto'));
+for (const [code, text] of Object.entries(messages)) language.add(new Option(text.name, code));
+
+function translate() {
+  const code = activeLang();
+  const t = messages[code];
+  document.documentElement.lang = code;
+  document.documentElement.dir = 'ltr';
+  document.title = t.appName;
+  language.options[0].textContent = t.auto;
+  language.value = choice || 'auto';
+  for (const id of ['language', 'help', 'close']) el(id).setAttribute('aria-label', t[id]);
+  for (const node of document.querySelectorAll('[data-text]')) {
+    const key = node.dataset.text;
+    const raw = t[key];
+    if (typeof raw !== 'string') continue;
+    if (raw.includes('**')) {
+      const parts = raw.split(/\*\*([^*]+)\*\*/g);
+      node.replaceChildren();
+      parts.forEach((part, idx) => {
+        if (idx % 2 === 1) {
+          const strong = document.createElement('strong');
+          strong.textContent = part;
+          node.appendChild(strong);
+        } else if (part) {
+          node.appendChild(document.createTextNode(part));
+        }
+      });
+    } else {
+      node.textContent = raw;
+    }
+  }
+  const fb = el('feedback');
+  if (fb) {
+    const ver = typeof RELEASE === 'string' ? RELEASE : '';
+    const params = new URLSearchParams({ app: 'kr-delivery-box', v: ver, lang: code });
+    fb.setAttribute('href', 'https://peterkuo.github.io/webApps/feedback/?' + params.toString());
+  }
+  render();
+}
+
+language.onchange = () => {
+  choice = matchLanguage(language.value);
+  try {
+    if (choice) localStorage.setItem(langStorageKey, choice);
+    else localStorage.removeItem(langStorageKey);
+  } catch {}
+  if (location.protocol !== 'file:') {
+    const url = new URL(location.href);
+    url.searchParams.delete('lang');
+    history.replaceState(null, '', url);
+  }
+  translate();
+};
+
+window.addEventListener('languagechange', () => { if (!choice) translate(); });
+el('help').onclick = () => dialog.showModal();
+
+// Wire input handlers
+for (const [id, key, max] of [['width', 'width', 300], ['depth', 'depth', 300], ['height', 'height', 300], ['weight', 'weight', 50000]]) {
+  el(id).addEventListener('input', e => {
+    fromExternalHash = false;
+    const val = e.target.value === '' ? 0 : sanitizeNumber(e.target.value, 0, 0, max);
+    state[key] = val;
+    saveState();
+    render();
+  });
+}
+
+el('unitG').onclick = () => {
+  if (state.unit === 'g') return;
+  fromExternalHash = false;
+  state.weight = Math.round(state.weight * 1000);
+  state.unit = 'g';
+  el('weight').value = state.weight;
+  saveState();
+  render();
+};
+
+el('unitKg').onclick = () => {
+  if (state.unit === 'kg') return;
+  fromExternalHash = false;
+  state.weight = Math.round((state.weight / 1000) * 1000) / 1000;
+  state.unit = 'kg';
+  el('weight').value = state.weight;
+  saveState();
+  render();
+};
+
+el('zoneSame').onclick = () => {
+  fromExternalHash = false;
+  state.zone = 'same';
+  saveState();
+  render();
+};
+
+el('zoneJeju').onclick = () => {
+  fromExternalHash = false;
+  state.zone = 'jeju';
+  saveState();
+  render();
+};
+
+for (const btn of document.querySelectorAll('#presetChips .chip')) {
+  btn.onclick = () => {
+    const p = PRESETS[btn.dataset.preset];
+    if (!p) return;
+    fromExternalHash = false;
+    state = { ...state, ...p };
+    syncInputsFromState();
+    saveState();
+    render();
+  };
+}
+
+el('reset').onclick = () => {
+  const prev = { ...state };
+  fromExternalHash = false;
+  undoSnapshot = prev;
+  state = { ...DEFAULT_STATE };
+  syncInputsFromState();
+  saveState();
+  render();
+  showToast(messages[activeLang()].resetToast, {
+    durationMs: 4000,
+    onUndo: () => {
+      if (!undoSnapshot) return;
+      state = { ...undoSnapshot };
+      undoSnapshot = null;
+      syncInputsFromState();
+      saveState();
+      render();
+    }
+  });
+};
+
+el('shareResult').onclick = async () => {
+  const lang = activeLang();
+  const t = messages[lang];
+  const payload = buildSharePayload();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: payload.title, text: payload.text });
+      return;
+    } catch (err) {
+      if (err?.name === 'AbortError') return;
+    }
+  }
+  try {
+    if (navigator.clipboard?.writeText) {
+      await navigator.clipboard.writeText(payload.text);
+      showToast(t.copiedToast);
+      return;
+    }
+  } catch {}
+  if (fallbackCopy(payload.text)) {
+    showToast(t.copiedToast);
+  } else {
+    showToast(t.shareFailed, { durationMs: 2600 });
+  }
+};
+
+document.addEventListener('keydown', event => {
+  if (event.key === '?' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+    const active = document.activeElement;
+    if (active && ['INPUT', 'TEXTAREA', 'SELECT'].includes(active.tagName)) return;
+    if (!dialog.open) {
+      event.preventDefault();
+      dialog.showModal();
+    }
+  }
+});
+
+// Defensive global error escape hatch
+window.addEventListener('error', () => {
+  showToast(messages[activeLang()].shareFailed, { durationMs: 2600 });
+});
+
+syncInputsFromState();
+translate();
+</script>
+</body>
+</html>
