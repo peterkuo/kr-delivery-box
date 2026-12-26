@@ -58,3 +58,11 @@ node tools/publish-app.mjs kr-delivery-box --publish --queue
 
 - 實機（iPhone Safari、Android Chrome）加入主畫面名稱與安全區間距尚未實機手動點測（已於無頭 Edge 通過 `desktop 1280×800`、`mobile-portrait 390×844`、`mobile-landscape 844×390` 零溢位、離線與按鈕互動驗收）。
 - 目前為 `Beta` 試作版，轉正式版前建議補充各超商 APP 預約折扣選項（選用）與 5 角色黑盒假人驗貨（Persona QA）。
+
+## GitHub 發布紀錄（GH 發布員）
+- **發布時間**：2026-12-26T09:33:13.429Z
+- **GitHub 儲存庫**：https://github.com/peterkuo/kr-delivery-box（Public，分支 `main`）
+- **Pages 來源**：`main` 根目錄（`/`）
+- **正式網址**：https://peterkuo.github.io/kr-delivery-box/
+- **發布版號**：v001
+- **公關佇列**：已透過 `publish-app.mjs kr-delivery-box --sync --queue` 投遞至 `webApps` 待合批收錄。
